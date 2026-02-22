@@ -18,7 +18,6 @@ public class CacheService : ICacheService
     public async Task<TValue?> GetAsync<TValue>(string key) where TValue : class
     {
         var serializedValue = await _distributedCache.GetStringAsync(key);
-        // return serializedValue is not null ? JsonConvert.DeserializeObject<TValue>(serializedValue) : null;
         return serializedValue is not null ? JsonSerializer.Deserialize<TValue>(serializedValue) : null;
     }
 
